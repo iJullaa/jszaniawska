@@ -53,8 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             puzzleSourceContainer.innerHTML = '';
             puzzleBoardContainer.innerHTML = '';
-
             const pieces = [];
+
             for (let i = 0; i < PUZZLE_DIMENSION * PUZZLE_DIMENSION; i++) {
                 const row = Math.floor(i / PUZZLE_DIMENSION);
                 const col = i % PUZZLE_DIMENSION;
@@ -93,18 +93,37 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
+        puzzleSourceContainer.addEventListener('dragover', (e) => e.preventDefault());
+        puzzleSourceContainer.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const pieceId = e.dataTransfer.getData('text/plain');
+            const piece = document.getElementById(pieceId);
+            piece.classList.remove('correct');
+            puzzleSourceContainer.appendChild(piece);
+        });
+
         slots.forEach(slot => {
-            slot.addEventListener('dragover', (e) => {
-                e.preventDefault();
-            });
+            slot.addEventListener('dragover', (e) => e.preventDefault());
 
             slot.addEventListener('drop', (e) => {
                 e.preventDefault();
                 const pieceId = e.dataTransfer.getData('text/plain');
                 const piece = document.getElementById(pieceId);
+                const targetSlot = e.target;
 
-                if (e.target.classList.contains('puzzle-slot') && !e.target.hasChildNodes()) {
-                    e.target.appendChild(piece);
+                if (targetSlot.classList.contains('puzzle-slot') && !targetSlot.hasChildNodes()) {
+                    targetSlot.appendChild(piece);
+
+                    const pieceIndex = parseInt(piece.id.split('-')[1]);
+                    const slotIndex = parseInt(targetSlot.id.split('-')[1]);
+
+                    if (pieceIndex === slotIndex) {
+                        piece.classList.add('correct');
+                        console.log(`Puzzel ${pieceIndex} umieszczony poprawnie w slocie ${slotIndex}.`);
+                    } else {
+                        piece.classList.remove('correct');
+                    }
+
                     checkWinCondition();
                 }
             });
@@ -112,15 +131,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const checkWinCondition = () => {
-        for (let i = 0; i < PUZZLE_DIMENSION * PUZZLE_DIMENSION; i++) {
-            const slot = document.getElementById(`slot-${i}`);
-            if (!slot.firstChild || slot.firstChild.id !== `piece-${i}`) {
-                return;
-            }
+        const correctPieces = document.querySelectorAll('.puzzle-piece.correct').length;
+        if (correctPieces === PUZZLE_DIMENSION * PUZZLE_DIMENSION) {
+            console.log("GRATULACJE! Puzzle ułożone!");
+            showWinNotification();
         }
-        
-        console.log("GRATULACJE! Puzzle ułożone!");
-        showWinNotification();
     };
 
     const showWinNotification = () => {
@@ -140,6 +155,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     locateBtn.addEventListener('click', handleGeolocation);
     createPuzzleBtn.addEventListener('click', handleCreatePuzzles);
-
     requestNotifications();
 });
