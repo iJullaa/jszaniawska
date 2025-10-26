@@ -99,3 +99,12 @@ button:disabled {
     transform: scale(1.05);
     z-index: 100;
 }
+
+.puzzle-piece {
+    box-sizing: border-box; 
+}
+
+.puzzle-piece.correct {
+    border: 3px solid #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
