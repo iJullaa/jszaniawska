@@ -1,0 +1,110 @@
+:root {
+    --puzzle-size: 400px;
+    --grid-size: 4;
+    --piece-size: calc(var(--puzzle-size) / var(--grid-size));
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+    margin: 0;
+    padding: 1rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #dde;
+    padding-bottom: 1rem;
+}
+
+.main-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.map-section, .puzzle-section {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+#map {
+    width: 500px;
+    height: 500px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.controls {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background-color: #2563eb;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-size), var(--piece-size));
+    grid-template-rows: repeat(var(--grid-size), var(--piece-size));
+    gap: 4px;
+    padding: 4px;
+    background-color: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    width: calc(var(--puzzle-size) + 8px);
+    height: calc(var(--puzzle-size) + 8px);
+}
+
+.puzzle-slot {
+    width: var(--piece-size);
+    height: var(--piece-size);
+    background-color: #f8fafc;
+    border: 1px dashed #94a3b8;
+}
+
+.puzzle-piece {
+    width: var(--piece-size);
+    height: var(--piece-size);
+    border: 1px solid #475569;
+    cursor: grab;
+    transition: transform 0.2s;
+}
+
+.puzzle-piece:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+    z-index: 100;
+}
+
+.puzzle-piece {
+    box-sizing: border-box; 
+}
+
+.puzzle-piece.correct {
+    border: 3px solid #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}

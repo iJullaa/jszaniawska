@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI LAB C - Puzzle z Mapą</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    
+    <script src="https://unpkg.com/leaflet-image@0.4.0/leaflet-image.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ZAAWANSOWANE JS W PRZEGLĄDARCE – PUZZLE</h1>
+    </header>
+
+    <main class="main-container">
+        <section class="map-section">
+            <h2>Panel sterowania mapą</h2>
+            <div id="map"></div>
+            <div class="controls">
+                <button id="locate-btn">Znajdź moją lokalizację</button>
+                <button id="create-puzzle-btn">Utwórz puzzle z tego widoku</button>
+            </div>
+        </section>
+
+        <section class="puzzle-section">
+            <div class="puzzle-container">
+                <h2>Wymieszane elementy (przeciągnij stąd):</h2>
+                <div id="puzzle-source" class="puzzle-grid">
+                </div>
+            </div>
+            <div class="puzzle-container">
+                <h2>Plansza do układania (upuść tutaj):</h2>
+                <div id="puzzle-board" class="puzzle-grid">
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
