@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }).addTo(map);
     let userMarker = null;
 
-
     const handleGeolocation = () => {
         if (!navigator.geolocation) {
             alert("Twoja przeglądarka nie wspiera geolokalizacji.");
@@ -119,7 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (pieceIndex === slotIndex) {
                         piece.classList.add('correct');
-                        console.log(`Puzzel ${pieceIndex} umieszczony poprawnie w slocie ${slotIndex}.`);
                     } else {
                         piece.classList.remove('correct');
                     }
@@ -132,18 +130,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const checkWinCondition = () => {
         const correctPieces = document.querySelectorAll('.puzzle-piece.correct').length;
-        if (correctPieces === PUZZLE_DIMENSION * PUZZLE_DIMENSION) {
-            console.log("GRATULACJE! Puzzle ułożone!");
+        const totalPieces = PUZZLE_DIMENSION * PUZZLE_DIMENSION;
+        
+        console.log(`Sprawdzam warunek wygranej. Poprawne puzzle: ${correctPieces}/${totalPieces}`);
+
+        if (correctPieces === totalPieces) {
+            console.log("GRATULACJE! Warunek wygranej spełniony. Wywołuję powiadomienie.");
             showWinNotification();
         }
     };
 
     const showWinNotification = () => {
         const message = "Gratulacje! Udało Ci się ułożyć mapę!";
+        
         if ('Notification' in window && Notification.permission === 'granted') {
+            console.log("Uprawnienia do powiadomień przyznane. Wyświetlam natywne powiadomienie.");
             new Notification('Zwycięstwo!', { body: message });
         } else {
-            setTimeout(() => alert(message), 200);
+            console.log("Brak uprawnień do powiadomień lub funkcja nie jest wspierana. Wyświetlam standardowy alert.");
+            alert(message);
         }
     };
     
@@ -155,5 +160,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     locateBtn.addEventListener('click', handleGeolocation);
     createPuzzleBtn.addEventListener('click', handleCreatePuzzles);
+    
     requestNotifications();
 });
